@@ -11,6 +11,21 @@
     <joint type="hinge" limited="false" damping="0.01" armature="0.0001"/>
     <geom type="mesh" contype="0" conaffinity="0" group="1"/>
     <site type="sphere" size="0.002" rgba="0.8 0.2 0.05 1" group="3"/>
+    <default class="fingertip_contact">
+      <geom type="capsule" size="0.0088 0.004" pos="0.0016 0.021 -0.0085" quat="0.7071067812 -0.7071067812 0 0" rgba="1 0 0 0.4" contype="1" conaffinity="1" group="2"/>
+    </default>
+    <default class="pip_upper_contact">
+      <geom type="box" size="0.0095 0.01 0.008" pos="0.001 0.0 -0.0085" rgba="1 0 0 0.4" contype="1" conaffinity="1" group="2"/>
+    </default>
+    <default class="pip_link_contact">
+      <geom type="box" size="0.0095 0.008 0.012" pos="0.0 0.014 -0.0128" rgba="1 0 0 0.4" contype="1" conaffinity="1" group="2"/>
+    </default>
+    <default class="mcp_flex_contact">
+      <geom type="box" size="0.010 0.015 0.012" pos="-0.0005 0.025 -0.0128" rgba="1 0 0 0.4" contype="1" conaffinity="1" group="2"/>
+    </default>
+    <default class="mcp_flex_joint_contact">
+      <geom type="capsule" size="0.01 0.0055" pos="0 0 -0.011" rgba="1 0 0 0.4" contype="1" conaffinity="1" group="2"/>
+    </default>
   </default>
 
   <asset>
@@ -37,7 +52,7 @@
     <light name="fill_light" pos="-0.25 0.12 0.30" dir="0.45 -0.2 -1" directional="true" diffuse="0.45 0.50 0.60" ambient="0.12 0.12 0.14" specular="0.08 0.08 0.08"/>
     <light name="rim_light" pos="0.22 0.20 0.28" dir="-0.35 -0.4 -1" directional="true" diffuse="0.35 0.38 0.42" ambient="0.06 0.06 0.07" specular="0.1 0.1 0.1"/>
     <camera name="front" pos="0 -0.28 0.18" xyaxes="1 0 0 0 0.45 0.89"/>
-    <body name="palm_base" pos="0 0 0" quat="1 0 0 0">
+    <body name="palm_base" pos="0 0 0" quat="0.7071067812 0.7071067812 0 0">
       <inertial pos="-0.00231022 0.055823 0.00390331" mass="0.000252597" fullinertia="2.74725e-07 2.00031e-07 3.45816e-07 2.61274e-09 3.99671e-09 -9.17207e-09"/>
       <geom name="palm_base_visual" mesh="Palm_base" material="mat_palm" pos="0 0 0" quat="1 0 0 0"/>
       <body name="index_mcp_abad_link" pos="-0.0331 0.09215 -0.0065" quat="1.326794897e-06 0 0 -1">
@@ -48,6 +63,8 @@
           <inertial pos="-0.0012623 0.0249702 -0.0121418" mass="1.5452e-05" fullinertia="2.76883e-09 1.25098e-09 2.56294e-09 7.57601e-11 -1.92039e-11 -7.85852e-12"/>
           <joint name="index_mcp_pitch_joint" axis="0 0 1" pos="0 0 0" limited="true" range="-1.8 0"/>
           <geom name="index_mcp_pitch_link_visual" mesh="MCP_pitch_Link" material="mat_link_blue" pos="-0.0408993 0.0662929 0.00659575" quat="1 0 0 0"/>
+          <geom name="index_mcp_flex_contact" class="mcp_flex_contact"/>
+          <geom name="index_mcp_flex_joint_contact" class="mcp_flex_joint_contact"/>
           <body name="index_dip_linkage" pos="-0.005 0.0475 -0.01505" quat="0.982682395 0 0 -0.1852978966">
             <inertial pos="-0.00151857 0.0167714 0.00210642" mass="1.36584e-06" fullinertia="1.57129e-10 1.48312e-11 1.54383e-10 -1.24581e-11 -1.33233e-14 1.47145e-13"/>
             <joint name="index_dip_linkage_joint" axis="0 1.4456e-16 1" pos="0 0 0" limited="true" range="-3.14 3.14"/>
@@ -58,10 +75,13 @@
             <inertial pos="0.00093219 0.0134757 -0.0110048" mass="4.61763e-06" fullinertia="9.97489e-10 6.2167e-10 6.15424e-10 -2.82246e-11 1.90159e-11 8.7483e-11"/>
             <joint name="index_pip_joint" axis="0 0 1" pos="0 0 0" limited="true" range="-1.45 0"/>
             <geom name="index_pip_link_visual" mesh="PIP_link" material="mat_link_white" pos="0 0 -0.0075" quat="1 0 0 0"/>
+            <geom name="index_pip_link_contact" class="pip_link_contact"/>
             <body name="index_dip_link" pos="1.83297e-06 0.0330001 -0.0045" quat="0.9999999996 0 0 -2.95998e-05">
               <inertial pos="0.000352975 0.00982889 -0.00850545" mass="9.08779e-06" fullinertia="1.61164e-09 4.86739e-10 1.6344e-09 -6.97759e-11 6.02938e-14 -1.04406e-12"/>
               <joint name="index_dip_joint" axis="0 0 1" pos="0 0 0" limited="true" range="-3.14 3.14"/>
               <geom name="index_dip_link_visual" mesh="DIP_link" material="mat_link_black" pos="1.37822e-09 -0.033 0" quat="1 0 0 0"/>
+              <geom name="index_fingertip_contact" class="fingertip_contact"/>
+              <geom name="index_pip_upper_contact" class="pip_upper_contact"/>
               <site name="index_dip_pin" pos="0.007018227081 0.009733678063 -0.01055"/>
             </body>
           </body>
@@ -75,6 +95,8 @@
           <inertial pos="-0.0012623 0.0249702 -0.0121418" mass="1.5452e-05" fullinertia="2.76883e-09 1.25098e-09 2.56294e-09 7.57601e-11 -1.92039e-11 -7.85852e-12"/>
           <joint name="middle_mcp_pitch_joint" axis="0 0 1" pos="0 0 0" limited="true" range="-1.8 0"/>
           <geom name="middle_mcp_pitch_link_visual" mesh="MCP_pitch_Link" material="mat_link_blue" pos="-0.0408993 0.0662929 0.00659575" quat="1 0 0 0"/>
+          <geom name="middle_mcp_flex_contact" class="mcp_flex_contact"/>
+          <geom name="middle_mcp_flex_joint_contact" class="mcp_flex_joint_contact"/>
           <body name="middle_dip_linkage" pos="-0.005 0.0475 -0.01505" quat="0.982682395 0 0 -0.1852978966">
             <inertial pos="-0.00151857 0.0167714 0.00210642" mass="1.36584e-06" fullinertia="1.57129e-10 1.48312e-11 1.54383e-10 -1.24581e-11 -1.33233e-14 1.47145e-13"/>
             <joint name="middle_dip_linkage_joint" axis="0 1.4456e-16 1" pos="0 0 0" limited="true" range="-3.14 3.14"/>
@@ -85,10 +107,13 @@
             <inertial pos="0.00093219 0.0134757 -0.0110048" mass="4.61763e-06" fullinertia="9.97489e-10 6.2167e-10 6.15424e-10 -2.82246e-11 1.90159e-11 8.7483e-11"/>
             <joint name="middle_pip_joint" axis="0 0 1" pos="0 0 0" limited="true" range="-1.45 0"/>
             <geom name="middle_pip_link_visual" mesh="PIP_link" material="mat_link_white" pos="0 0 -0.0075" quat="1 0 0 0"/>
+            <geom name="middle_pip_link_contact" class="pip_link_contact"/>
             <body name="middle_dip_link" pos="1.83297e-06 0.0330001 -0.0045" quat="0.9999999996 0 0 -2.95998e-05">
               <inertial pos="0.000352975 0.00982889 -0.00850545" mass="9.08779e-06" fullinertia="1.61164e-09 4.86739e-10 1.6344e-09 -6.97759e-11 6.02938e-14 -1.04406e-12"/>
               <joint name="middle_dip_joint" axis="0 0 1" pos="0 0 0" limited="true" range="-3.14 3.14"/>
               <geom name="middle_dip_link_visual" mesh="DIP_link" material="mat_link_black" pos="1.37822e-09 -0.033 0" quat="1 0 0 0"/>
+              <geom name="middle_fingertip_contact" class="fingertip_contact"/>
+              <geom name="middle_pip_upper_contact" class="pip_upper_contact"/>
               <site name="middle_dip_pin" pos="0.007018227081 0.009733678063 -0.01055"/>
             </body>
           </body>
@@ -102,6 +127,8 @@
           <inertial pos="-0.0012623 0.0249702 -0.0121418" mass="1.5452e-05" fullinertia="2.76883e-09 1.25098e-09 2.56294e-09 7.57601e-11 -1.92039e-11 -7.85852e-12"/>
           <joint name="ring_mcp_pitch_joint" axis="0 0 1" pos="0 0 0" limited="true" range="-1.8 0"/>
           <geom name="ring_mcp_pitch_link_visual" mesh="MCP_pitch_Link" material="mat_link_blue" pos="-0.0408993 0.0662929 0.00659575" quat="1 0 0 0"/>
+          <geom name="ring_mcp_flex_contact" class="mcp_flex_contact"/>
+          <geom name="ring_mcp_flex_joint_contact" class="mcp_flex_joint_contact"/>
           <body name="ring_dip_linkage" pos="-0.005 0.0475 -0.01505" quat="0.982682395 0 0 -0.1852978966">
             <inertial pos="-0.00151857 0.0167714 0.00210642" mass="1.36584e-06" fullinertia="1.57129e-10 1.48312e-11 1.54383e-10 -1.24581e-11 -1.33233e-14 1.47145e-13"/>
             <joint name="ring_dip_linkage_joint" axis="0 1.4456e-16 1" pos="0 0 0" limited="true" range="-3.14 3.14"/>
@@ -112,10 +139,13 @@
             <inertial pos="0.00093219 0.0134757 -0.0110048" mass="4.61763e-06" fullinertia="9.97489e-10 6.2167e-10 6.15424e-10 -2.82246e-11 1.90159e-11 8.7483e-11"/>
             <joint name="ring_pip_joint" axis="0 0 1" pos="0 0 0" limited="true" range="-1.45 0"/>
             <geom name="ring_pip_link_visual" mesh="PIP_link" material="mat_link_white" pos="0 0 -0.0075" quat="1 0 0 0"/>
+            <geom name="ring_pip_link_contact" class="pip_link_contact"/>
             <body name="ring_dip_link" pos="1.83297e-06 0.0330001 -0.0045" quat="0.9999999996 0 0 -2.95998e-05">
               <inertial pos="0.000352975 0.00982889 -0.00850545" mass="9.08779e-06" fullinertia="1.61164e-09 4.86739e-10 1.6344e-09 -6.97759e-11 6.02938e-14 -1.04406e-12"/>
               <joint name="ring_dip_joint" axis="0 0 1" pos="0 0 0" limited="true" range="-3.14 3.14"/>
               <geom name="ring_dip_link_visual" mesh="DIP_link" material="mat_link_black" pos="1.37822e-09 -0.033 0" quat="1 0 0 0"/>
+              <geom name="ring_fingertip_contact" class="fingertip_contact"/>
+              <geom name="ring_pip_upper_contact" class="pip_upper_contact"/>
               <site name="ring_dip_pin" pos="0.007018227081 0.009733678063 -0.01055"/>
             </body>
           </body>
@@ -144,6 +174,18 @@
     </body>
   </worldbody>
 
+  <contact>
+    <exclude name="index_mcp_pip_contact_exclude" body1="index_mcp_pitch_link" body2="index_pip_link"/>
+    <exclude name="index_mcp_dip_contact_exclude" body1="index_mcp_pitch_link" body2="index_dip_link"/>
+    <exclude name="index_pip_dip_contact_exclude" body1="index_pip_link" body2="index_dip_link"/>
+    <exclude name="middle_mcp_pip_contact_exclude" body1="middle_mcp_pitch_link" body2="middle_pip_link"/>
+    <exclude name="middle_mcp_dip_contact_exclude" body1="middle_mcp_pitch_link" body2="middle_dip_link"/>
+    <exclude name="middle_pip_dip_contact_exclude" body1="middle_pip_link" body2="middle_dip_link"/>
+    <exclude name="ring_mcp_pip_contact_exclude" body1="ring_mcp_pitch_link" body2="ring_pip_link"/>
+    <exclude name="ring_mcp_dip_contact_exclude" body1="ring_mcp_pitch_link" body2="ring_dip_link"/>
+    <exclude name="ring_pip_dip_contact_exclude" body1="ring_pip_link" body2="ring_dip_link"/>
+  </contact>
+
   <equality>
     <connect name="index_dip_loop" site1="index_dip_pin" site2="index_linkage_pin" solref="0.004 1" solimp="0.95 0.99 0.001"/>
     <connect name="middle_dip_loop" site1="middle_dip_pin" site2="middle_linkage_pin" solref="0.004 1" solimp="0.95 0.99 0.001"/>
@@ -152,18 +194,18 @@
 
   <actuator>
     <!-- Position actuators model the 13 active XM335-T323-T motors. Finger DIP and linkage joints are passive closed-loop bodies. -->
-    <position name="index_mcp_abad_joint_xm335_t323_t" joint="index_mcp_abad_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="-0.785 0.785" forcelimited="true" forcerange="-1.03 1.03"/>
-    <position name="index_mcp_pitch_joint_xm335_t323_t" joint="index_mcp_pitch_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="-1.8 0" forcelimited="true" forcerange="-1.03 1.03"/>
-    <position name="index_pip_joint_xm335_t323_t" joint="index_pip_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="-1.45 0" forcelimited="true" forcerange="-1.03 1.03"/>
-    <position name="middle_mcp_abad_joint_xm335_t323_t" joint="middle_mcp_abad_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="-0.785 0.785" forcelimited="true" forcerange="-1.03 1.03"/>
-    <position name="middle_mcp_pitch_joint_xm335_t323_t" joint="middle_mcp_pitch_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="-1.8 0" forcelimited="true" forcerange="-1.03 1.03"/>
-    <position name="middle_pip_joint_xm335_t323_t" joint="middle_pip_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="-1.45 0" forcelimited="true" forcerange="-1.03 1.03"/>
-    <position name="ring_mcp_abad_joint_xm335_t323_t" joint="ring_mcp_abad_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="-0.785 0.785" forcelimited="true" forcerange="-1.03 1.03"/>
-    <position name="ring_mcp_pitch_joint_xm335_t323_t" joint="ring_mcp_pitch_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="-1.8 0" forcelimited="true" forcerange="-1.03 1.03"/>
-    <position name="ring_pip_joint_xm335_t323_t" joint="ring_pip_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="-1.45 0" forcelimited="true" forcerange="-1.03 1.03"/>
-    <position name="thumb_cmc_roll_joint_xm335_t323_t" joint="thumb_cmc_roll_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="0 2.15" forcelimited="true" forcerange="-1.03 1.03"/>
-    <position name="thumb_cmc_side_joint_xm335_t323_t" joint="thumb_cmc_side_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="-0.785 0.9" forcelimited="true" forcerange="-1.03 1.03"/>
-    <position name="thumb_dip_joint_xm335_t323_t" joint="thumb_dip_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-1.03 1.03"/>
-    <position name="thumb_mcp_joint_xm335_t323_t" joint="thumb_mcp_joint" kp="6" dampratio="1" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="index_mcp_abad_joint_xm335_t323_t" joint="index_mcp_abad_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="-0.785 0.785" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="index_mcp_pitch_joint_xm335_t323_t" joint="index_mcp_pitch_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="-1.8 0" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="index_pip_joint_xm335_t323_t" joint="index_pip_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="-1.45 0" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="middle_mcp_abad_joint_xm335_t323_t" joint="middle_mcp_abad_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="-0.785 0.785" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="middle_mcp_pitch_joint_xm335_t323_t" joint="middle_mcp_pitch_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="-1.8 0" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="middle_pip_joint_xm335_t323_t" joint="middle_pip_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="-1.45 0" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="ring_mcp_abad_joint_xm335_t323_t" joint="ring_mcp_abad_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="-0.785 0.785" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="ring_mcp_pitch_joint_xm335_t323_t" joint="ring_mcp_pitch_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="-1.8 0" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="ring_pip_joint_xm335_t323_t" joint="ring_pip_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="-1.45 0" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="thumb_cmc_roll_joint_xm335_t323_t" joint="thumb_cmc_roll_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="0 2.15" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="thumb_cmc_side_joint_xm335_t323_t" joint="thumb_cmc_side_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="-0.785 0.9" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="thumb_dip_joint_xm335_t323_t" joint="thumb_dip_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-1.03 1.03"/>
+    <position name="thumb_mcp_joint_xm335_t323_t" joint="thumb_mcp_joint" kp="4" dampratio="1" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-1.03 1.03"/>
   </actuator>
 </mujoco>
