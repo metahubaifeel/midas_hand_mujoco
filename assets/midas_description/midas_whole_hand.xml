@@ -11,19 +11,37 @@
     <geom type="mesh" contype="0" conaffinity="0" group="1"/>
     <site type="sphere" size="0.002" rgba="0.8 0.2 0.05 1" group="3"/>
     <default class="fingertip_contact">
-      <geom type="capsule" size="0.0088 0.004" pos="0.0016 0.021 -0.0085" quat="0.7071067812 -0.7071067812 0 0" rgba="1 0 0 0.4" contype="1" conaffinity="1" group="2"/>
+      <geom type="capsule" size="0.0088 0.004" pos="0.0016 0.021 -0.0085" quat="0.7071067812 -0.7071067812 0 0" rgba="1 0 0 0.1" contype="1" conaffinity="1" group="2"/>
     </default>
     <default class="pip_upper_contact">
-      <geom type="box" size="0.0095 0.01 0.0075" pos="0.001 0.0 -0.0085" rgba="1 0 0 0.4" contype="1" conaffinity="1" group="2"/>
+      <geom type="box" size="0.0095 0.01 0.0075" pos="0.001 0.0 -0.0085" rgba="1 0 0 0.1" contype="1" conaffinity="1" group="2"/>
     </default>
     <default class="pip_link_contact">
-      <geom type="box" size="0.0095 0.008 0.012" pos="-0.01125 0.0139 -0.0128" rgba="1 0 0 0.4" contype="1" conaffinity="1" group="2"/>
+      <geom type="box" size="0.012 0.008 0.01" pos="-0.013 0.0139 0" rgba="1 0 0 0.1" contype="1" conaffinity="1" group="2"/>
     </default>
     <default class="mcp_flex_contact">
-      <geom type="box" size="0.010 0.015 0.012" pos="-0.0113 0.0216 -0.0128" rgba="1 0 0 0.4" contype="1" conaffinity="1" group="2"/>
+      <geom type="box" size="0.012 0.015 0.01" pos="-0.0135 0.0256 0" rgba="1 0 0 0.1" contype="1" conaffinity="1" group="2"/>
     </default>
     <default class="mcp_flex_joint_contact">
-      <geom type="capsule" size="0.01 0.0055" pos="-0.0113 0 -0.011" rgba="1 0 0 0.4" contype="1" conaffinity="1" group="2"/>
+      <geom type="capsule" size="0.01 0.0055" pos="-0.0108 0 0" quat="0.7071067812 0 0.7071067812 0" rgba="1 0 0 0.1" contype="1" conaffinity="1" group="2"/>
+    </default>
+    <default class="palm_contact">
+      <geom type="box" size="0.043 0.036 0.027" pos="-0.003 0.055 0.008" rgba="1 0 0 0.1" contype="1" conaffinity="1" group="2"/>
+    </default>
+    <default class="thumb_cmc_base_contact">
+      <geom type="box" size="0.004 0.0145 0.0165" pos="-0.014 -0.0115 -0.003" rgba="1 0 0 0.1" contype="1" conaffinity="1" group="2"/>
+    </default>
+    <default class="thumb_cmc_side_contact">
+      <geom type="box" size="0.01 0.015 0.011" pos="0 -0.0145 -0.013" rgba="1 0 0 0.1" contype="1" conaffinity="1" group="2"/>
+    </default>
+    <default class="thumb_cmc_side_bridge_contact">
+      <geom type="box" size="0.01 0.015 0.011" pos="0.03 -0.026899 -0.0112" quat="0.2758359276 -0.6958444625 -0.5142077210 -0.4186949300" rgba="1 0 0 0.1" contype="1" conaffinity="1" group="2"/>
+    </default>
+    <default class="thumb_mcp_contact">
+      <geom type="box" size="0.01 0.017 0.011" pos="-0.001 0.023 -0.017" quat="0.9459117135 -0.0959505635 -0.2705470924 0.1511581625" rgba="1 0 0 0.1" contype="1" conaffinity="1" group="2"/>
+    </default>
+    <default class="thumb_dip_contact">
+      <geom type="capsule" size="0.0118 0.006 0.011" pos="-0.004 0.023 -0.017" quat="0.7352302348 0.6100421737 -0.0533717745 0.2905795965" rgba="1 0 0 0.1" contype="1" conaffinity="1" group="2"/>
     </default>
   </default>
   <asset>
@@ -50,22 +68,28 @@
       <inertial pos="-0.00237079 0.0588036 0.00566891" mass="0.24634" fullinertia="0.000200211 0.000209298 0.000278645 2.35003e-06 1.91386e-06 1.1821e-06" />
       <geom name="palm_base_visual_1" mesh="Palm_URDF_part001" material="mat_0_262745_0_282353_0_301961" pos="0.0121498 0.0740889 -0.0141495" />
       <geom name="palm_base_visual_2" mesh="Palm_URDF_part002" material="mat_0_262745_0_282353_0_301961" pos="0.0121498 0.0740889 -0.0141495" />
+      <geom name="palm_contact" class="palm_contact" />
       <body name="thumb_cmc_base" pos="-0.0275061 0.0291595 -0.0105" quat="1.31544401599e-06 0.991444886682 0.130525999979 1.73181230656e-07">
         <inertial pos="-0.0109214 -0.0101644 -0.000328849" mass="0.00724593" fullinertia="1.49172e-06 1.14901e-06 1.17959e-06 -1.05834e-07 2.49017e-08 4.64569e-08" />
         <joint name="thumb_cmc_roll_joint" axis="0 1 0" pos="0 0 0" limited="true" range="0 2.15" />
         <geom name="thumb_cmc_base_visual" mesh="Thumb_CMC_Base_URDF" material="mat_0_262745_0_282353_0_301961" pos="0 0.003 0" />
+        <geom name="thumb_cmc_base_contact" class="thumb_cmc_base_contact" />
         <body name="thumb_cmc_side" pos="-0.0195022 -0.0117032 0.0095" quat="0.707105482511 0 0 -0.707108079859">
           <inertial pos="0.0130371 -0.0185505 -0.0120644" mass="0.0349478" fullinertia="5.84548e-06 9.61373e-06 1.29499e-05 3.65068e-06 -1.02616e-07 1.71331e-08" />
           <joint name="thumb_cmc_side_joint" axis="0 0 -1" pos="0 0 0" limited="true" range="-0.79 0.9" />
           <geom name="thumb_cmc_side_visual" mesh="Thumb_CMC_Side_URDF" material="mat_0_262745_0_282353_0_301961" pos="0.00373482 0.00298844 0.012464" />
+          <geom name="thumb_cmc_side_contact" class="thumb_cmc_side_contact" />
+          <geom name="thumb_cmc_side_bridge_contact" class="thumb_cmc_side_bridge_contact" />
           <body name="thumb_mcp" pos="0.0399963 -0.0190516 -0.017527" quat="-0.403511350899 0.4407374251 0.557125083235 0.576663466368">
             <inertial pos="-0.000681034 0.0215445 -0.0162457" mass="0.0171236" fullinertia="2.79847e-06 1.54917e-06 2.61115e-06 4.31731e-07 5.72294e-08 3.89179e-07" />
             <joint name="thumb_mcp_joint" axis="-0.532844 0.0683447 0.843449" pos="0 0 0" limited="true" range="-1.57 1.57" />
             <geom name="thumb_mcp_visual" mesh="Thumb_MCP_URDF" material="mat_0_262745_0_282353_0_301961" pos="0.0464064 -0.0114744 0.0334521" />
+            <geom name="thumb_mcp_contact" class="thumb_mcp_contact" />
             <body name="thumb_dip" pos="-0.00993505 0.0328877 -0.00894129" quat="0.999999107319 0.000711972465475 -9.13204704454e-05 -0.00112699501548">
               <inertial pos="-0.0012422 0.0193478 -0.0152437" mass="0.0153535" fullinertia="2.30105e-06 1.57335e-06 2.09634e-06 3.83996e-07 6.60299e-08 3.57473e-07" />
               <joint name="thumb_dip_joint" axis="-0.532844 0.0683447 0.843449" pos="0 0 0" limited="true" range="-1.57 1.57" />
               <geom name="thumb_dip_visual" mesh="Thumb_DIP_URDF" material="mat_0_262745_0_282353_0_301961" pos="0.0563414 -0.0443621 0.0423934" />
+              <geom name="thumb_dip_contact" class="thumb_dip_contact" />
             </body>
           </body>
         </body>
@@ -169,6 +193,10 @@
     </body>
   </worldbody>
   <contact>
+    <exclude name="palm_thumb_cmc_base_contact_exclude" body1="palm_base" body2="thumb_cmc_base" />
+    <exclude name="palm_thumb_cmc_side_contact_exclude" body1="palm_base" body2="thumb_cmc_side" />
+    <exclude name="thumb_cmc_base_side_contact_exclude" body1="thumb_cmc_base" body2="thumb_cmc_side" />
+    <exclude name="thumb_mcp_dip_contact_exclude" body1="thumb_mcp" body2="thumb_dip" />
     <exclude name="index_mcp_pip_contact_exclude" body1="index_mcp_pitch_link" body2="index_pip_link" />
     <exclude name="index_mcp_dip_contact_exclude" body1="index_mcp_pitch_link" body2="index_dip_link" />
     <exclude name="index_pip_dip_contact_exclude" body1="index_pip_link" body2="index_dip_link" />
