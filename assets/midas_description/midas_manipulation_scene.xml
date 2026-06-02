@@ -1,0 +1,32 @@
+<mujoco model="midas_manipulation_scene">
+  <!-- Fixed-wrist scene: table sits below fingertips, cube on the table. -->
+  <include file="midas_whole_hand.xml"/>
+
+  <worldbody>
+    <!-- Table surface at z = -0.04, just below the resting fingertip z of ~-0.01 -->
+    <geom
+      name="table"
+      type="box"
+      pos="0 0.13 -0.045"
+      size="0.15 0.12 0.005"
+      rgba="0.82 0.80 0.76 1"
+      contype="1"
+      conaffinity="1"
+      friction="1.0 0.005 0.0001"
+    />
+    <!-- Blue cube sitting on top of the table, within finger reach -->
+    <body name="manipuland" pos="0 0.13 -0.022">
+      <freejoint name="manipuland_free"/>
+      <geom
+        name="manipuland_geom"
+        type="box"
+        size="0.015 0.015 0.015"
+        mass="0.025"
+        rgba="0.20 0.55 0.90 1"
+        contype="1"
+        conaffinity="1"
+        friction="1.0 0.005 0.0001"
+      />
+    </body>
+  </worldbody>
+</mujoco>
